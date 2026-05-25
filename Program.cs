@@ -1,6 +1,5 @@
 using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using SoundBitesAPI.Models;
+using Models;
 using SoundBitesAPI.Repositories;
 using System.Data;
 
@@ -8,9 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("connectionDB"))
-     );
+// Commented out while testing only Dapper-based controllers (Genero and Favorito)
+// builder.Services.AddDbContext<AppDbContext>(options =>
+//     options.UseSqlServer(builder.Configuration.GetConnectionString("connectionDB"))
+//      );
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -38,8 +38,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddTransient<IDbConnection>(sp =>
     new SqlConnection(builder.Configuration.GetConnectionString("connectionDB")));
-builder.Services.AddScoped<UsuarioRepository>();
-builder.Services.AddScoped<CategoriaRepository>();
+//builder.Services.AddScoped<UsuarioRepository>();
+//builder.Services.AddScoped<CategoriaRepository>();
 builder.Services.AddScoped<GeneroRepository>();
 builder.Services.AddScoped<FavoritoRepository>();
 

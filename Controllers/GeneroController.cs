@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SoundBitesAPI.Models;
+using Models;
+using SoundBitesAPI.Repositories;
 
 namespace SoundBitesAPI.Controllers
 {
@@ -16,7 +16,7 @@ namespace SoundBitesAPI.Controllers
             _repository = repository;
         }
 
-        [HttpGet("listar generos")]
+        [HttpGet("listar-generos")]
         public async Task<ActionResult<IEnumerable<Genero>>> ListarGeneros()
         {
             var generos = await _repository.GetAll();
@@ -35,14 +35,14 @@ namespace SoundBitesAPI.Controllers
 
             return Ok(genero);
         }
-        [HttpPost("guardar genero")]
+        [HttpPost("guardar-genero")]
         public async Task<ActionResult<Genero>> GuardarGenero(Genero genero)
         {
             var nuevoGenero = await _repository.Add(genero);
 
             return StatusCode(StatusCodes.Status201Created, nuevoGenero);
         }
-        [HttpPut("actualizar genero/{id}")]
+        [HttpPut("actualizar-genero/{id}")]
         public async Task<ActionResult> ActualizarGenero(int id, Genero genero)
         {
             var actualizado = await _repository.Update(id, genero);
@@ -66,10 +66,7 @@ namespace SoundBitesAPI.Controllers
 
             return NoContent();
         }
-
-
-
-
-
+    }
+}
 
 

@@ -15,9 +15,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Model\Model.csproj" />
+    <ProjectReference Include="..\Models\Models.csproj" />
     <ProjectReference Include="..\Query\Query.csproj" />
     <ProjectReference Include="..\Repository\Repository.csproj" />
+  </ItemGroup>
+
+  <!-- Temporarily exclude other controllers and include only Dapper controllers for testing -->
+  <ItemGroup>
+    <Compile Remove="Controllers\*.cs" />
+    <Compile Include="Controllers\GeneroController.cs" />
+    <Compile Include="Controllers\FavoritoController.cs" />
   </ItemGroup>
 
 </Project>

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SoundBitesAPI.Models;
+using SoundBitesAPI.Repositories;
+using Models;
 
 namespace SoundBitesAPI.Controllers
 {
@@ -16,7 +16,7 @@ namespace SoundBitesAPI.Controllers
             _repository = repository;
         }
 
-        [HttpGet("listar favoritos")]
+        [HttpGet("listar-favoritos")]
         public async Task<ActionResult<IEnumerable<Favorito>>> ListarFavoritos()
         {
             var favoritos = await _repository.GetAll();
@@ -33,13 +33,13 @@ namespace SoundBitesAPI.Controllers
             }
             return Ok(favorito);
         }
-        [HttpPost("guardar favorito")]
+        [HttpPost("guardar-favorito")]
         public async Task<ActionResult<Favorito>> GuardarFavorito(Favorito favorito)
         {
             var nuevoFavorito = await _repository.Add(favorito);
             return StatusCode(StatusCodes.Status201Created, nuevoFavorito);
         }
-        [HttpDelete("eliminar favorito/{id}")]
+        [HttpDelete("eliminar-favorito/{id}")]
         public async Task<ActionResult> EliminarFavorito(int id)
         {
             var eliminado = await _repository.Delete(id);
